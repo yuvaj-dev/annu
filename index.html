@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Little Story of Us ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Cormorant Garamond",serif;background:#171210;color:#fff8f0}
+button{font:inherit}
+#app{width:100%;height:100%;position:relative;background:#171210;overflow:hidden}
+.scene{
+ position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;
+ transition:opacity .9s ease,visibility .9s ease;
+}
+.scene.active{opacity:1;visibility:visible}
+.scene-bg{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;
+ object-position:center;
+ background:#171210;
+ filter:brightness(.56) saturate(.86);
+ transform:scale(1);
+}
+.scene.active .scene-bg{
+ animation:photoLife 10s ease-in-out forwards;
+}
+@keyframes photoLife{
+ 0%{transform:scale(1) translate3d(0,0,0);filter:brightness(.54) saturate(.82)}
+ 25%{transform:scale(1.045) translate3d(-1.2%,.5%,0);filter:brightness(.62) saturate(.9)}
+ 55%{transform:scale(1.075) translate3d(.8%,-.6%,0);filter:brightness(.59) saturate(.94)}
+ 80%{transform:scale(1.10) translate3d(1.3%,.3%,0);filter:brightness(.63) saturate(.96)}
+ 100%{transform:scale(1.12) translate3d(0,-.5%,0);filter:brightness(.58) saturate(.92)}
+}
+.scene:after{
+ content:"";position:absolute;inset:0;
+ background:
+ linear-gradient(90deg,#160f0dcc 0%,#160f0d88 34%,#160f0d35 65%,#160f0d70 100%),
+ linear-gradient(0deg,#120c0aee 0%,transparent 40%,#120c0a33 100%);
+}
+.content{
+ position:absolute;z-index:3;left:7vw;bottom:16vh;
+ max-width:min(760px,86vw);
+ transform:translateY(30px);opacity:0;
+}
+.scene.active .content{
+ animation:textIn .8s .15s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes textIn{to{transform:none;opacity:1}}
+.number{
+ font:600 .68rem Inter,sans-serif;letter-spacing:.25em;
+ text-transform:uppercase;color:#f4c8b7;margin-bottom:18px;
+}
+.date{
+ font:600 .68rem Inter,sans-serif;letter-spacing:.18em;
+ color:#f2d6c8;text-transform:uppercase;margin-top:18px;
+}
+h1{
+ font-size:clamp(3.5rem,8vw,8rem);line-height:.82;
+ margin:0;color:#fff7ee;font-weight:600;
+ text-shadow:0 8px 35px #0008;
+}
+h1 em{font-weight:500;color:#f2a5a9}
+.quote{
+ margin-top:27px;font-size:clamp(1.6rem,3vw,2.7rem);
+ line-height:1.02;font-style:italic;color:#fff1e5;
+ max-width:650px;
+}
+.paras{margin-top:22px;max-width:690px}
+.para{
+ font-size:clamp(1rem,1.5vw,1.25rem);
+ line-height:1.58;color:#fff0e6d9;
+}
+.para+.para{margin-top:13px}
+.signature{
+ margin-top:16px;font:600 1.8rem Caveat,cursive;color:#ffc2c5;
+}
+#intro{
+ position:absolute;z-index:20;inset:0;display:grid;place-items:center;text-align:center;
+ background:
+ radial-gradient(circle at 30% 30%,#7c4c3c 0,transparent 28%),
+ radial-gradient(circle at 75% 65%,#75434a 0,transparent 30%),
+ linear-gradient(135deg,#2d211d,#15100e 70%);
+ transition:opacity .8s ease,visibility .8s ease;
+}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-inner{max-width:850px;padding:30px}
+.kicker{font:600 .68rem Inter,sans-serif;letter-spacing:.3em;color:#e8b9a8}
+.intro-title{
+ margin:22px 0 0;font-size:clamp(4rem,12vw,9rem);
+ line-height:.78;color:#fff7ef
+}
+.intro-title em{color:#f2a5a9;font-style:normal}
+.intro-copy{font-size:clamp(1.1rem,2.5vw,1.45rem);line-height:1.55;color:#f6ded2;margin:30px auto 0;max-width:650px}
+.start{
+ margin-top:34px;border:1px solid #e5b9a9;background:#fff7ef;color:#32221d;
+ border-radius:999px;padding:15px 32px;font:700 .72rem Inter,sans-serif;
+ cursor:pointer;letter-spacing:.08em;transition:.25s
+}
+.start:hover{transform:translateY(-3px) scale(1.02)}
+#music{
+ display:none;position:absolute;z-index:30;right:20px;top:20px;
+ width:46px;height:46px;border-radius:50%;border:1px solid #fff7ef55;
+ background:#241916aa;color:#fff;backdrop-filter:blur(10px);cursor:pointer
+}
+#progress{
+ position:absolute;z-index:30;top:0;left:0;right:0;height:4px;background:#ffffff18
+}
+#progress i{display:block;height:100%;width:0;background:#f4b2b6;box-shadow:0 0 12px #f4b2b6;transition:width .1s linear}
+#chapter{
+ position:absolute;z-index:30;top:22px;left:22px;
+ font:600 .62rem Inter,sans-serif;letter-spacing:.16em;color:#fff8f0cc
+}
+#pause{
+ position:absolute;z-index:30;left:50%;bottom:30px;transform:translateX(-50%);
+ border:1px solid #fff8f044;background:#17100db0;color:#fff8f0;
+ border-radius:999px;padding:9px 18px;backdrop-filter:blur(10px);
+ font:600 .62rem Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;
+ cursor:pointer;opacity:.75
+}
+#road{
+ position:absolute;z-index:29;inset:0;pointer-events:none;
+ opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;
+}
+#road.go{opacity:1;visibility:visible}
+#roadSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.road-shadow{fill:none;stroke:#0008;stroke-width:72;stroke-linecap:round}
+.road-main{fill:none;stroke:#403936;stroke-width:60;stroke-linecap:round}
+.road-edge-line{fill:none;stroke:#d6b9a6;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 0}
+.road-center{fill:none;stroke:#f2d99f;stroke-width:5;stroke-linecap:round;stroke-dasharray:55 42}
+#heart{
+ position:absolute;z-index:31;left:0;top:0;
+ transform:translate(-50%,-50%);
+ font-size:36px;filter:drop-shadow(0 7px 9px #0009);
+ transition:transform .15s ease;
+}
+#roadLabel{
+ position:absolute;z-index:32;top:7%;left:50%;transform:translateX(-50%);
+ font:600 .58rem Inter,sans-serif;letter-spacing:.22em;color:#fff8f0aa;
+ text-transform:uppercase;white-space:nowrap;
+ background:#15100e88;padding:8px 14px;border-radius:999px;
+ backdrop-filter:blur(8px)
+}
+#roadProgress{
+ position:absolute;z-index:32;bottom:5%;left:50%;transform:translateX(-50%);
+ width:min(340px,70vw);height:3px;background:#fff3;border-radius:99px;overflow:hidden
+}
+#roadProgress i{display:block;width:0;height:100%;background:#f3b0b5;box-shadow:0 0 10px #f3b0b5}
+#hint{
+ position:absolute;z-index:31;right:25px;bottom:69px;
+ font:600 .58rem Inter,sans-serif;letter-spacing:.12em;color:#fff8f088
+}
+#end{
+ position:absolute;z-index:50;inset:0;display:none;place-items:center;text-align:center;
+ background:#211714ee;padding:30px
+}
+#end.show{display:grid}
+.end-title{font-size:clamp(4rem,11vw,9rem);line-height:.8}
+.end-title em{color:#f3a9ae;font-style:normal}
+.end-copy{max-width:760px;margin:30px auto;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.7;color:#f8e6dc}
+.replay{
+ border:1px solid #fff7ef66;background:#ffffff0c;color:#fff;padding:12px 25px;
+ border-radius:999px;cursor:pointer;font:600 .65rem Inter,sans-serif;letter-spacing:.12em
+}
+
+/* CURVED ROAD TRANSITION */
+.scene.road-exit:after{animation:fadeRoad .8s ease forwards}
+@keyframes fadeRoad{to{filter:brightness(.35);}}
+.scene.road-enter .content{animation:enterContent .85s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes enterContent{
+  from{opacity:0;transform:translateY(55px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+
+/* Premium warm cinematic mobile background */
+@media(max-width:700px){
+ body,#app{
+   background:
+     radial-gradient(circle at 14% 18%, rgba(255,218,204,.92) 0 9%, transparent 31%),
+     radial-gradient(circle at 18% 78%, rgba(245,190,178,.52) 0 8%, transparent 28%),
+     radial-gradient(circle at 82% 46%, rgba(224,170,154,.28) 0 11%, transparent 34%),
+     linear-gradient(135deg,#fff8f1 0%,#f8e9df 42%,#f2d9d0 100%);
+ }
+
+ #app:before{
+   content:"";
+   position:absolute;
+   inset:0;
+   z-index:0;
+   pointer-events:none;
+   opacity:.38;
+   background:
+     radial-gradient(circle at 20% 35%,#ffffff 0 1px,transparent 1.5px),
+     radial-gradient(circle at 74% 18%,#fff 0 1px,transparent 1.5px),
+     radial-gradient(circle at 88% 72%,#fff 0 1px,transparent 1.5px),
+     radial-gradient(circle at 42% 90%,#fff 0 1px,transparent 1.5px);
+   background-size:120px 130px,170px 160px,210px 190px,150px 180px;
+   animation:softParticles 12s ease-in-out infinite alternate;
+ }
+
+ #app:after{
+   content:"";
+   position:absolute;
+   z-index:0;
+   width:62vw;
+   height:62vw;
+   right:-17vw;
+   top:18%;
+   border-radius:50%;
+   background:radial-gradient(circle,rgba(229,150,135,.28),rgba(229,150,135,0) 68%);
+   filter:blur(18px);
+   pointer-events:none;
+   animation:photoHalo 7s ease-in-out infinite alternate;
+ }
+
+ @keyframes softParticles{
+   from{transform:translate3d(0,0,0);opacity:.28}
+   to{transform:translate3d(0,-10px,0);opacity:.48}
+ }
+
+ @keyframes photoHalo{
+   from{transform:scale(.92);opacity:.45}
+   to{transform:scale(1.08);opacity:.8}
+ }
+
+ /* Keep the content above the decorative background layers. */
+ .scene,.scene-bg,.content,#intro,#progress,#chapter,#music,#pause,#road,#hint,#end{
+   z-index:auto;
+ }
+ .scene:after{z-index:2}
+ .content{z-index:4}
+ #intro,#progress,#chapter,#music,#pause,#road,#hint,#end{position:absolute}
+}
+
+@media(max-width:700px){
+ html,body,#app{height:100%;min-height:100%;overflow:hidden}
+
+ /* Mobile is split into a clean text area + a dedicated photo area.
+    The image always uses CONTAIN, so 16:9 and portrait photos both keep
+    their original aspect ratio and nothing important gets cropped. */
+ .scene-bg{
+   top:0;
+   right:0;
+   left:auto;
+   width:60%;
+   height:100%;
+   object-fit:contain;
+   object-position:right center;
+   background:#f5e9df;
+   filter:brightness(1) saturate(.93);
+   z-index:1;
+   transform-origin:center right;
+ }
+
+ .scene:after{
+   inset:0;
+   z-index:2;
+   background:
+     linear-gradient(90deg,
+       #f8eee7 0%,
+       #f8eee7 38%,
+       #f8eee7e8 47%,
+       #f8eee790 56%,
+       transparent 70%),
+     linear-gradient(0deg,#f8eee722,transparent 55%);
+   pointer-events:none;
+ }
+
+ .content{
+   z-index:4;
+   left:5.5vw;
+   right:43%;
+   bottom:10vh;
+   max-width:none;
+   width:auto;
+   transform:translateY(22px);
+   opacity:0;
+   max-height:78%;
+   overflow:hidden;
+   padding:0;
+   color:#3a2925;
+   text-shadow:none;
+ }
+
+ .scene.active .content{
+   animation:textIn .55s .1s cubic-bezier(.2,.8,.2,1) forwards;
+ }
+
+ .number{font-size:.49rem;letter-spacing:.13em;margin-bottom:7px;color:#96756b}
+ .date{font-size:.52rem;letter-spacing:.1em;margin-top:5px;color:#9a766b}
+
+ h1{
+   font-size:clamp(2.15rem,10.8vw,3.7rem);
+   line-height:.84;
+   margin:3px 0 0;
+   color:#3b2925;
+ }
+
+ h1 em{color:#b65f69}
+
+ .quote{
+   margin-top:10px;
+   font-size:clamp(1.08rem,4.8vw,1.5rem);
+   line-height:1.04;
+   color:#5a4039;
+ }
+
+ .paras{margin-top:9px}
+ .para{
+   font-size:clamp(.72rem,3vw,.9rem);
+   line-height:1.36;
+   margin:0;
+   color:#604943;
+ }
+
+ .para+.para{margin-top:6px}
+ .signature{margin-top:7px;font-size:1.2rem;color:#b65f69}
+
+ #chapter{z-index:10;top:12px;left:12px;font-size:.47rem;color:#765a52}
+ #music{
+   z-index:10;top:10px;right:10px;width:38px;height:38px;
+   background:#fff9f0cc;color:#513b35;border-color:#8e6e6455;
+ }
+ #pause{
+   z-index:10;bottom:12px;padding:7px 12px;font-size:.52rem;
+   background:#fff9f0cc;color:#513b35;border-color:#8e6e6455;
+ }
+ #roadLabel{
+   z-index:10;top:10%;font-size:.45rem;letter-spacing:.12em;
+   color:#765a52;background:#fff8f1cc;
+ }
+ #heart{font-size:28px}
+ #roadProgress{z-index:10;bottom:3.5%;width:54vw}
+ #hint{display:none}
+}
+
+/* Landscape phones: give the photo even more horizontal room, which is
+   especially useful for 16:9 memories. */
+@media(max-width:700px) and (orientation:landscape){
+ .scene-bg{
+   width:62%;
+   height:100%;
+   object-fit:contain;
+   object-position:right center;
+ }
+ .scene:after{
+   background:
+     linear-gradient(90deg,#f8eee7 0%,#f8eee7 32%,#f8eee7dd 43%,#f8eee760 55%,transparent 72%);
+ }
+ .content{
+   left:5vw;
+   right:49%;
+   bottom:8vh;
+   max-height:78%;
+ }
+ h1{font-size:clamp(2rem,7vw,3.5rem)}
+ .quote{font-size:clamp(1rem,3.3vw,1.4rem)}
+ .para{font-size:clamp(.7rem,1.75vw,.88rem);line-height:1.3}
+ .paras{margin-top:7px}
+ .signature{font-size:1.1rem}
+}
+
+
+@media(max-width:700px){
+ .scene[data-photo-shape="wide"] .scene-bg{width:65%}
+ .scene[data-photo-shape="portrait"] .scene-bg{width:56%}
+ .scene[data-photo-shape="wide"] .content{right:47%}
+ .scene[data-photo-shape="portrait"] .content{right:41%}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .scene.active .scene-bg{animation:none;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="intro">
+    <div class="intro-inner">
+      <div class="kicker">A CINEMATIC JOURNEY · JUST FOR YOU</div>
+      <div class="intro-title">THE LITTLE<br><em>STORY OF US</em></div>
+      <p class="intro-copy">Not a card. Not a gallery. Just a little movie made from the memories that slowly turned into us. ♡</p>
+      <button class="start" id="start">PLAY OUR STORY ♡</button>
+    </div>
+  </section>
+
+  <div id="progress"><i></i></div>
+  <div id="chapter"></div>
+  <button id="music" aria-label="Toggle music">♫</button>
+  <button id="pause">Pause movie</button>
+  <div id="road">
+  <svg id="roadSvg" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+    <path id="roadShadow" class="road-shadow" d="M -80 680 C 170 720, 230 510, 430 470 S 720 310, 1080 150"/>
+    <path id="roadMain" class="road-main" d="M -80 680 C 170 720, 230 510, 430 470 S 720 310, 1080 150"/>
+    <path class="road-edge-line" d="M -80 680 C 170 720, 230 510, 430 470 S 720 310, 1080 150"/>
+    <path class="road-center" d="M -80 680 C 170 720, 230 510, 430 470 S 720 310, 1080 150"/>
+  </svg>
+  <div id="heart">♡</div>
+  <div id="roadLabel">travelling to the next memory</div>
+  <div id="roadProgress"><i></i></div>
+</div>
+  <div id="hint">tap pause anytime</div>
+
+  <div id="end">
+    <div>
+      <div class="kicker">THE END OF THIS LITTLE MOVIE</div>
+      <div class="end-title">Still <em>you.</em><br>Still us. ♡</div>
+      <div class="end-copy">
+        Ten little frames can never hold everything we've lived, but together they make one thing very clear:
+        after every conversation, every laugh, every difficult day and every ordinary moment — I would still choose you.
+        <br><br>
+        Happy Monthly Anniversary, Momo. Here's to all the scenes we haven't lived yet. ♾️
+      </div>
+      <button class="replay" id="replay">PLAY IT AGAIN ↺</button>
+    </div>
+  </div>
+</div>
+
+<audio id="song" src="love.mp3" loop preload="auto"></audio>
+
+<script>
+const scenes=[
+["01","2023 · THE BEGINNING","Where It All","Began.","I didn't know our first chapter would become this important.",
+"2023 mein jab main tumse mila tha, mujhe honestly bilkul idea nahi tha ki tum meri life mein itni important person ban jaogi. Bas conversations thi, random baatein thi, ek dusre ko thoda-thoda samajhne ki koshish thi. There was no big plan — we were simply two people getting to know each other, completely unaware that those ordinary conversations were quietly becoming the beginning of something I would one day value so much.",
+"Somewhere between those ordinary days, I started noticing the little things about you. Tumhara message dekh kar smile karna, kisi random baat ko baad mein bhi yaad rakhna, aur bina reason tumse baat karne ka mann karna — everything happened so naturally that I didn't even realize it was happening."],
+["02","2023 — 2025 · THE FEELING GROWS","The First Little","Feelings.","I can't remember the exact moment when you became special.",
+"Mujhe exactly nahi pata kab feelings kuch aur ban gayi. Maybe there wasn't one exact moment at all. Maybe it happened through hundreds of tiny things — the conversations, the jokes, the way you made ordinary days feel a little different, and the fact that I slowly started looking forward to talking to you.",
+"Pata hi nahi chala kab tum sirf meri life ka part nahi rahi. You became someone whose messages I wanted to see, whose stories I wanted to hear, whose good days made me happy and whose bad days made me want to be there."],
+["03","2025 · BEFORE US","Somewhere Along","the Way.","Somewhere between all those conversations, you became my favourite person.",
+"There's something beautiful about falling for someone slowly. You don't notice the exact day it happens because every individual moment feels normal. One conversation becomes another, one memory becomes another, and suddenly the person you're talking to isn't just someone you enjoy talking to anymore. They're someone you genuinely don't want to imagine your everyday life without.",
+"Tumhari presence slowly became familiar, comforting and important. I started wanting to share random things with you, remember small details about you, and know how your day was going. That's when I really understood what it meant to have someone become your person."],
+["04","2025 · THE CONNECTION","When You Became","My Person.","You became the person I naturally wanted to tell everything to.",
+"At some point, you stopped being someone I just talked to and became someone I automatically thought of. Kuch achha hota toh tumhe batane ka mann karta. Kuch irritating hota toh tumse complain karne ka. Koi random joke dikhta toh already imagine karta ki tumhara reaction kya hoga.",
+"And I think that's one of the sweetest things about loving someone. You don't have to force their place in your life. It happens naturally. Their name appears in your thoughts without invitation, their happiness starts mattering to you, and even silence feels comfortable when you know they're there."],
+["05","13.11.2025 · OUR DAY","The Day We","Became Us.","The day you + me finally became us. ♡",
+"13 November 2025 will always mean something different to me. Humari story us din se start nahi hui thi — it had already been growing for a long time — but that was the day everything finally had a name. From that point, you weren't simply someone I cared about. You became my girlfriend, my person.",
+"And becoming us didn't suddenly make everything perfect. We were still learning each other, learning what makes the other smile, what hurts, what matters and how to communicate. But that's exactly why this date matters. It was the beginning of our real relationship — with all the laughter, mistakes, arguments, apologies, memories and little moments that would make our story ours."],
+["06","13.12.2025 · ONE MONTH","Our Little","World.","Somewhere along the way, we created a little world that only belongs to us.",
+"Our relationship isn't only made from big romantic moments. It's made from random conversations that somehow become hours, jokes that are funny only because we know the context, teasing each other for no reason, saying goodnight and then continuing to talk anyway.",
+"Maybe someday we won't remember exactly what we were talking about on a particular night. But I think we'll remember how it felt. Those ordinary days were actually the pieces that built the whole relationship."],
+["07","13.01.2026 · OUR LITTLE LANGUAGE","The Things Only","We Understand.","Every relationship has a language of its own. I love that ours is made of a thousand tiny things.",
+"There are jokes that would make absolutely no sense to anyone else, phrases that only we understand, reactions we can predict before they happen and little habits that somehow became part of us. Sometimes I think that's one of the clearest signs that two people have grown close.",
+"Those tiny things may never make it into some big anniversary story, but they're probably the memories I value most. Nobody else lived those exact conversations, laughed at those exact jokes or experienced those tiny moments in exactly the same way."],
+["08","13.02.2026 · THE TALKS","All Those Random","Conversations.","I could probably talk to you about absolutely nothing and still enjoy it.",
+"Some conversations with you started with something completely normal and somehow turned into hours of talking. We could jump from one topic to another, tell each other random things, complain about something stupid and somehow still not want the conversation to end.",
+"And honestly, I think that's beautiful. When you can talk to someone even when there is nothing particularly exciting happening, when silence doesn't feel awkward and random nonsense can still make you happy, that's a different kind of closeness."],
+["09","13.03.2026 · THE FUN PART","The Laughs I","Keep Remembering.","You've given me so many moments where I laughed harder simply because it was you.",
+"There are memories that stay because they were important, and then there are memories that stay because they were ridiculously funny. The stupid jokes, the teasing, the random reactions — those are the memories that make me smile when I think about us.",
+"I hope we never become too serious to lose that part of us. Life will bring responsibilities and difficult days, but I want us to always have a place where we can still be silly together. Sometimes the happiest kind of love is simply having someone who can make an ordinary day feel lighter."],
+["10","13.04.2026 · MISSING YOU","The Days","I Missed You.","Distance, busy days and silence have a way of making you realize how much someone matters.",
+"There have been days when I really wished you were right there. Days when I wanted to tell you something immediately, wanted your presence, wanted to hear from you or simply wanted that familiar feeling of having you around.",
+"And those days taught me something too. I don't want to take your presence for granted. I want to appreciate the conversations while they're happening, the time we get together, the little messages and every ordinary moment — because someday those ordinary moments are exactly the ones we'll miss."],
+["11","13.05.2026 · COMFORT","The Comfort Of","Having You.","There is a different kind of comfort in knowing that your person is there.",
+"I don't always need a solution when something is wrong. Sometimes I just want someone who listens, someone who understands the mood without needing a perfect explanation. You've become that kind of person for me. Not because you magically fix everything, but because knowing you're there changes how alone a difficult moment feels.",
+"And I hope you feel that from me too. I want to be someone you can come to without having to pretend everything is fine. Someone who can celebrate with you when life is beautiful and sit beside you when it isn't."],
+["12","13.06.2026 · THE REAL PART","Even Our","Imperfect Days.","We were never perfect, and I don't want to pretend that we were.",
+"Humare beech fights hui hain, misunderstandings hui hain, moments aaye hain jab emotions conversation se zyada loud ho gaye. Kabhi words galat samjhe gaye, kabhi feelings properly express nahi hui, aur kabhi meri wajah se things tumhare liye harder hui hongi.",
+"What matters to me is that those moments taught us something. Loving someone isn't only about making them smile. It's also about learning to listen when you're wrong, learning to communicate when you're hurt, and remembering that the person opposite you isn't your enemy. They're the person you're trying to build something with."],
+["13","13.07.2026 · GRATITUDE","Everything You","Became To Me.","Somehow, you became part of my everyday life without me even noticing.",
+"At some point, you stopped being a separate part of my life that I visited occasionally and became someone who naturally existed inside it. Your messages, reactions, jokes, worries and plans all became familiar. When something happens, my mind often goes to you automatically.",
+"That's a big thing for me because it means your presence isn't only connected to romantic moments. It's connected to ordinary life. And I think that's where love becomes real — when someone becomes part of the everyday details you would miss if they disappeared."],
+["14","14.07.2026 · THE DETAILS","The Little Things","I Love About You.","I could make a list, but somehow the list would never really be enough.",
+"I love the obvious things, of course, but it's the tiny things that catch me off guard. The way you react to something unexpected, the way you talk about things you care about, the expressions you make, the little habits you probably don't even notice.",
+"Love isn't one thing. It's a collection of tiny observations, memories, feelings and choices that keep adding up. It's noticing someone, remembering them, caring about them and still finding new things to love even after you've known them for a while."],
+["15","15.07.2026 · OUR STORY","What We","Built Together.","What we have isn't one moment. It's everything that came after it.",
+"Every month added something new to our story. A new memory, a new inside joke, a new lesson, a new argument we eventually understood, a new reason to smile. We didn't sit down one day and design this story. We simply lived it, one day at a time.",
+"And that's what makes it ours. Nobody else could have exactly this collection of memories because nobody else lived these specific days with us. The relationship we have now is the result of every conversation, every apology, every laugh, every plan and every ordinary moment."],
+["16","16.07.2026 · CHOICE","The Person","I Choose.","Love is a feeling, but staying is a choice I want to keep making.",
+"I don't want to promise you some unrealistic life where nothing ever goes wrong. What I can control is how I show up. I can choose to listen, communicate, apologize when I'm wrong, support you when you're struggling and celebrate you when you're happy.",
+"And that's the promise that feels real to me. Not simply saying I'll always be perfect, but saying that I want to keep putting in the effort. If love is partly a choice, then I want my answer to keep being you."],
+["17","17.07.2026 · TOMORROW","The Future","I Imagine.","I don't know exactly what the future looks like, but I know who I hope is somewhere in it.",
+"Life will change. We'll change. Our dreams will grow, responsibilities will change and there will probably be things neither of us can predict right now. I want to see you achieve the things you dream about. I want to watch you become the person you've always wanted to become.",
+"I want a future where we don't stop being individuals, but where we keep finding ways to grow together. More celebrations, more difficult days that we survive, more places, more ordinary mornings, more late-night conversations and more memories we haven't even imagined yet."],
+["18","18.07.2026 · THE ROAD AHEAD","More Memories","Waiting For Us.","Twenty moments wouldn't be the end of our story. They'd just be the ones we can already see.",
+"There are still so many things we haven't done. Places we haven't seen, conversations we haven't had, birthdays we haven't celebrated, random days we haven't turned into memories yet. That's one of the nicest things about being here now — there is still so much ahead.",
+"I want the future to have the same little magic the past did. Not because every day has to be extraordinary, but because we can make ordinary days meaningful just by sharing them."],
+["19","19.07.2026 · AGAIN","If I Could","Choose Again.","If I could go back to the beginning knowing everything I know now, I'd still want to meet you.",
+"Knowing that there would be difficult moments wouldn't make me run away. Knowing that we would misunderstand each other sometimes wouldn't make the good moments less valuable. If anything, knowing the full story would make me appreciate the beginning even more.",
+"I would still choose the random conversations, the laughs, the nervous beginnings, the first feelings, the day we became us and every imperfect chapter that came after. If the question were simply, would you choose her again? I already know the answer."],
+["20","13.08.2026 · THE LAST FRAME","Still You.","Still Us. ♡","After everything, somehow my favourite part is still you.",
+"Ten little frames can never hold everything these months have meant. Behind every photo there are conversations, feelings, laughs, difficult days, random messages, little apologies, tiny celebrations and hundreds of ordinary moments that nobody else saw. These photos are only frames. The real story is everything that happened between them.",
+"I don't know exactly where life will take us from here. I don't know what every future chapter will look like, but I know what I want to keep doing: making memories with you, supporting you, laughing with you, learning you, growing beside you and choosing you. If I get to choose again tomorrow, I hope my answer stays exactly the same."]
+];
+
+const intro=document.getElementById("intro");
+const song=document.getElementById("song");
+const progress=document.querySelector("#progress i");
+const chapter=document.getElementById("chapter");
+const heart=document.getElementById("heart");
+const road=document.getElementById("road");
+const roadProgress=document.querySelector("#roadProgress i");
+const pathEl=document.getElementById("roadMain");
+const pause=document.getElementById("pause");
+const music=document.getElementById("music");
+const end=document.getElementById("end");
+const startBtn=document.getElementById("start");
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function tuneMobilePhoto(){
+  if(window.innerWidth>700)return;
+  document.querySelectorAll(".scene-bg").forEach(img=>{
+    const apply=()=>{
+      const ratio=img.naturalWidth && img.naturalHeight ? img.naturalWidth/img.naturalHeight : 1;
+      const scene=img.closest(".scene");
+      if(ratio<0.72){
+        img.style.width="58%";
+        img.style.objectPosition="right center";
+        scene.querySelector(".content").style.right="45%";
+      }else if(ratio>1.45){
+        img.style.width="66%";
+        img.style.objectPosition="right center";
+        scene.querySelector(".content").style.right="48%";
+      }else{
+        img.style.width="62%";
+        img.style.objectPosition="right center";
+        scene.querySelector(".content").style.right="45%";
+      }
+    };
+    if(img.complete) apply(); else img.addEventListener("load",apply,{once:true});
+  });
+}
+
+
+let current=0, playing=false, paused=false, rafId=0, phaseStart=0, phase="frame";
+const FRAME=10000, ROAD=3500;
+let sceneEls=[];
+
+function buildScenes(){
+  document.querySelectorAll(".scene").forEach(x=>x.remove());
+
+  scenes.slice(0,10).forEach((s,i)=>{
+    const el=document.createElement("section");
+    el.className="scene";
+    el.innerHTML=`
+      <img class="scene-bg" src="memory${i+1}.jpg" alt="">
+      <div class="content">
+        <div class="number">${String(i+1).padStart(2,"0")} / 10 · THE LITTLE STORY OF US</div>
+        <div class="date">${s[1]}</div>
+        <h1>${s[2]} <em>${s[3]}</em></h1>
+        <div class="quote">“${s[4]}”</div>
+        <div class="paras">
+          <p class="para">${s[5]}</p>
+          <p class="para">${s[6]}</p>
+        </div>
+        <div class="signature">and somehow, it's still you. ♡</div>
+      </div>`;
+    app.insertBefore(el,document.getElementById("road"));
+  });
+  sceneEls=[...document.querySelectorAll(".scene")];
+}
+buildScenes();
+document.querySelectorAll(".scene-bg").forEach(img=>{
+  const applyShape=()=>{
+    const ratio=img.naturalWidth && img.naturalHeight ? img.naturalWidth/img.naturalHeight : 1;
+    img.closest(".scene")?.setAttribute("data-photo-shape", ratio>=1.55 ? "wide" : ratio<=.78 ? "portrait" : "normal");
+  };
+  if(img.complete) applyShape(); else img.addEventListener("load",applyShape,{once:true});
+});
+
+tuneMobilePhoto();
+
+function setHeartAt(t){
+  if(!pathEl)return;
+  const len=pathEl.getTotalLength();
+  const p=pathEl.getPointAtLength(Math.max(0,Math.min(1,t))*len);
+  heart.style.left=(p.x/1000*100)+"%";
+  heart.style.top=(p.y/800*100)+"%";
+}
+
+function showFrame(i){
+  current=i;
+  sceneEls.forEach((s,n)=>{
+    s.classList.toggle("active",n===i);
+    s.classList.remove("road-enter","road-exit");
+  });
+  chapter.textContent=`${String(i+1).padStart(2,"0")} / 10`;
+  progress.style.width="0%";
+  roadProgress.style.width="0%";
+  road.classList.remove("go");
+  setHeartAt(0);
+  phase="frame";
+  phaseStart=performance.now();
+}
+
+function startAnimation(){
+  cancelAnimationFrame(rafId);
+  phaseStart=performance.now();
+  rafId=requestAnimationFrame(tick);
+}
+
+function tick(now){
+  if(!playing || paused)return;
+
+  const duration=phase==="frame"?FRAME:ROAD;
+  const raw=Math.min(1,(now-phaseStart)/duration);
+  const eased=raw<.5?2*raw*raw:1-Math.pow(-2*raw+2,2)/2;
+
+  if(phase==="frame"){
+    progress.style.width=(raw*100)+"%";
+    if(raw>=1){
+      if(current>=sceneEls.length-1){finish();return}
+      sceneEls[current].classList.add("road-exit");
+      road.classList.add("go");
+      phase="road";
+      phaseStart=now;
+    }
+  }else{
+    setHeartAt(eased);
+    roadProgress.style.width=(raw*100)+"%";
+    if(raw>=1){
+      road.classList.remove("go");
+      showFrame(current+1);
+    }
+  }
+
+  rafId=requestAnimationFrame(tick);
+}
+
+async function startMovie(){
+  if(playing)return;
+  intro.classList.add("hide");
+  end.classList.remove("show");
+  music.style.display="grid";
+  playing=true;
+  paused=false;
+  pause.textContent="Pause movie";
+  try{await song.play()}catch(e){}
+  showFrame(0);
+  startAnimation();
+}
+
+function finish(){
+  playing=false;
+  paused=false;
+  cancelAnimationFrame(rafId);
+  sceneEls.forEach(s=>s.classList.remove("active"));
+  road.classList.remove("go");
+  progress.style.width="100%";
+  end.classList.add("show");
+  pause.textContent="Play movie";
+}
+
+window.addEventListener("resize",tuneMobilePhoto);
+startBtn.addEventListener("click",startMovie);
+
+pause.addEventListener("click",()=>{
+  if(!playing)return;
+  paused=!paused;
+  if(paused){
+    pause.textContent="Play movie";
+    cancelAnimationFrame(rafId);
+  }else{
+    pause.textContent="Pause movie";
+    phaseStart=performance.now();
+    startAnimation();
+  }
+});
+
+music.addEventListener("click",async()=>{
+  if(song.paused){
+    try{await song.play()}catch(e){}
+    music.textContent="♫";
+  }else{
+    song.pause();
+    music.textContent="♪";
+  }
+});
+
+document.getElementById("replay").addEventListener("click",()=>{
+  end.classList.remove("show");
+  playing=false;
+  setTimeout(startMovie,50);
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space"){
+    e.preventDefault();
+    if(!intro.classList.contains("hide")) startMovie();
+    else if(playing) pause.click();
+  }
+});
+</script>
+</body>
+</html>
